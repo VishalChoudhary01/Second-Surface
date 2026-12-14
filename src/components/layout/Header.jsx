@@ -35,9 +35,9 @@ function NavigationLink({ item, onClick, shouldReduceMotion }) {
         data-palm="solid"
         variants={{
           rest: { scaleX: 0, opacity: 0, transition },
-          hover: { scaleX: 1, opacity: 0.7, transition },
+          hover: { scaleX: 1, opacity: 1, transition },
         }}
-        className="absolute bottom-[2px] left-0 h-1 w-full origin-left bg-current will-change-transform"
+        className="absolute bottom-[2px] left-0 h-1 w-full origin-left bg-white will-change-transform"
       />
     </motion.a>
   );
