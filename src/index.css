@@ -1,22 +1,234 @@
 @import "tailwindcss";
 
-html,
-body,
-#root {
-  min-height: 100%;
-  background: var(--canvas-bg);
-}
-
+/*
+ * Second Surface design tokens
+ * Components consume semantic Tailwind utilities; values live here.
+ */
 :root {
+  /* Canvas and content */
   --canvas-bg: #efeff0;
   --canvas-text: #1b1818e6;
+  --content-muted: color-mix(in srgb, var(--canvas-text) 65%, transparent);
+  --content-subtle: color-mix(in srgb, var(--canvas-text) 50%, transparent);
+  --content-inverted: #ffffff;
+
+  /* Surfaces and actions */
+  --surface-card: #262626;
+  --surface-inverted: #0b0b0c;
+  --surface-inverted-card: #050506;
+  --action-primary: #171717;
+  --content-on-card: #ffffff;
+
+  /* Borders and depth */
+  --border-subtle: color-mix(in srgb, var(--canvas-text) 15%, transparent);
+  --border-card: rgb(23 23 23 / 0.15);
+  --shadow-menu: 0 12px 36px rgb(0 0 0 / 0.08);
+  --shadow-canvas: rgb(0 0 0 / 0.27);
+
+  /* Hand renderer and lighting */
+  --hand-ink: #2e2e32;
+  --hand-arm: #000000;
+  --hand-light-source: #ffffff;
+  --hand-light-fill: #111111;
+  --hand-fade-start: #ffffff;
+  --hand-fade-soft: #eeeeee;
+  --hand-fade-mid: #888888;
+  --hand-fade-dark: #222222;
+  --hand-fade-end: #000000;
+
+  /* Palm inversion and mask */
+  --palm-mask-core: #000000;
+  --palm-mask-strong: rgb(0 0 0 / 0.8);
+  --palm-mask-mid: rgb(0 0 0 / 0.4);
+  --palm-mask-soft: rgb(0 0 0 / 0.06);
+
+  /* Contact ripple */
+  --ripple-edge: rgb(120 122 130 / 0.16);
+  --ripple-highlight: rgb(255 255 255 / 0.5);
+
+  /* Scrollbar */
+  --scroll-track: color-mix(in srgb, var(--canvas-text) 15%, transparent);
+  --scroll-thumb: color-mix(in srgb, var(--canvas-text) 55%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, var(--canvas-text) 85%, transparent);
+  --scrollbar-thumb-height: 36px;
+
+  /* Shape */
+  --radius-card: 0.75rem;
+  --radius-overlay: 0.125rem;
+  --radius-pill: 9999px;
+
+  /* Responsive layout spacing */
+  --space-page-x: 1.25rem;
+  --space-header-height: 4rem;
+  --space-hero-y: 3rem;
+  --space-hero-min-height: 58svh;
+  --space-section-y: 4rem;
+  --space-section-large: 4rem;
+  --space-method-bottom: 3.5rem;
+  --space-card: 1.25rem;
+  --space-card-grid: 1rem;
+  --space-content-grid: 1.5rem;
+  --space-content-grid-wide: 2.5rem;
+  --space-content-copy: 1.5rem;
+  --space-content-copy-wide: 2.25rem;
+  --space-content-intro: 1.5rem;
+  --space-interaction-list: 2.5rem;
+  --space-interaction-row-y: 1.25rem;
+  --space-footer-y: 1.75rem;
+  --space-footer-stack: 1.5rem;
+  --space-footer-meta-top: 2rem;
+  --space-footer-meta-y: 1rem;
+  --space-navigation-gap: 1.75rem;
+  --space-navigation-gap-wide: 2.25rem;
+  --space-navigation-link-y: 0.5rem;
+  --space-menu-x: 1rem;
+  --space-menu-y: 0.75rem;
+  --space-brand-gap: 0.625rem;
+  --space-brand-mark: 1.875rem;
+  --space-button-x: 1.75rem;
+  --space-button-y: 0.875rem;
+  --space-loader-gap: 0.875rem;
+  --space-loader-mark: 2.75rem;
+  --space-loader-progress-top: 0.25rem;
+  --space-loader-progress-width: 2.5rem;
+  --space-scrollbar-track-height: min(36vh, 15rem);
+  --space-scrollbar-track-min-height: 7.5rem;
+  --space-scrollbar-hit-area: 1.75rem;
+
+  /* Typography */
+  --type-hero-title: clamp(2.8rem, 9.3vw, 7.5rem);
+  --type-hero-subtitle: clamp(1.65rem, 6.3vw, 3.25rem);
+  --type-section-title: clamp(2rem, 8vw, 4rem);
+  --type-closing-title: clamp(2.35rem, 8vw, 6rem);
+  --type-body: 0.875rem;
+  --type-eyebrow: 0.6875rem;
+  --type-navigation: 0.8125rem;
+  --type-brand: 0.9375rem;
 }
 
+@media (min-width: 40rem) {
+  :root {
+    --space-page-x: 2rem;
+    --space-header-height: 4.5rem;
+    --space-hero-y: 5rem;
+    --space-hero-min-height: 68svh;
+    --space-section-y: 5rem;
+    --space-section-large: 6rem;
+    --space-method-bottom: 5rem;
+    --space-card: 1.75rem;
+    --space-content-grid: 2rem;
+    --space-content-copy: 2.25rem;
+    --space-content-intro: 2.25rem;
+    --space-interaction-row-y: 1.75rem;
+    --space-footer-y: 2.75rem;
+    --space-footer-stack: 1.5rem;
+    --space-footer-meta-top: 3rem;
+    --space-footer-meta-y: 1.25rem;
+    --space-navigation-gap-wide: 2.25rem;
+    --space-brand-mark: 2.25rem;
+    --space-loader-mark: 3rem;
+    --space-scrollbar-hit-area: 2rem;
+
+    --type-hero-title: clamp(3.5rem, 8vw, 7.5rem);
+    --type-hero-subtitle: clamp(1.8rem, 4vw, 3.25rem);
+    --type-section-title: clamp(34px, 4.4vw, 64px);
+    --type-closing-title: clamp(42px, 6.3vw, 96px);
+    --type-body: 0.9375rem;
+    --type-brand: 1.0625rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --space-page-x: 2.5rem;
+    --space-header-height: 5rem;
+    --space-hero-y: 7rem;
+    --space-hero-min-height: 76svh;
+    --space-section-y: 25vh;
+    --space-section-large: 18vh;
+    --space-method-bottom: 7rem;
+    --space-footer-y: 3rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --space-page-x: 3rem;
+  }
+}
+
+/* Expose the source tokens through Tailwind CSS 4 utilities. */
 @theme inline {
   --color-canvas-bg: var(--canvas-bg);
   --color-canvas-text: var(--canvas-text);
-}
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+  --color-content-inverted: var(--content-inverted);
+  --color-content-on-card: var(--content-on-card);
 
+  --color-surface-card: var(--surface-card);
+  --color-surface-inverted: var(--surface-inverted);
+  --color-surface-inverted-card: var(--surface-inverted-card);
+  --color-action-primary: var(--action-primary);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-card: var(--border-card);
+  --color-scroll-track: var(--scroll-track);
+  --color-scroll-thumb: var(--scroll-thumb);
+  --color-scroll-thumb-hover: var(--scroll-thumb-hover);
+
+  --radius-card: var(--radius-card);
+  --radius-overlay: var(--radius-overlay);
+  --radius-pill: var(--radius-pill);
+
+  --spacing-page-x: var(--space-page-x);
+  --spacing-header: var(--space-header-height);
+  --spacing-hero-y: var(--space-hero-y);
+  --spacing-hero-min: var(--space-hero-min-height);
+  --spacing-section-y: var(--space-section-y);
+  --spacing-section-large: var(--space-section-large);
+  --spacing-method-bottom: var(--space-method-bottom);
+  --spacing-card: var(--space-card);
+  --spacing-card-grid: var(--space-card-grid);
+  --spacing-content-grid: var(--space-content-grid);
+  --spacing-content-grid-wide: var(--space-content-grid-wide);
+  --spacing-content-copy: var(--space-content-copy);
+  --spacing-content-copy-wide: var(--space-content-copy-wide);
+  --spacing-content-intro: var(--space-content-intro);
+  --spacing-interaction-list: var(--space-interaction-list);
+  --spacing-interaction-row-y: var(--space-interaction-row-y);
+  --spacing-footer-y: var(--space-footer-y);
+  --spacing-footer-stack: var(--space-footer-stack);
+  --spacing-footer-meta-top: var(--space-footer-meta-top);
+  --spacing-footer-meta-y: var(--space-footer-meta-y);
+  --spacing-navigation: var(--space-navigation-gap);
+  --spacing-navigation-wide: var(--space-navigation-gap-wide);
+  --spacing-navigation-link-y: var(--space-navigation-link-y);
+  --spacing-menu-x: var(--space-menu-x);
+  --spacing-menu-y: var(--space-menu-y);
+  --spacing-brand-gap: var(--space-brand-gap);
+  --spacing-brand-mark: var(--space-brand-mark);
+  --spacing-button-x: var(--space-button-x);
+  --spacing-button-y: var(--space-button-y);
+  --spacing-loader-gap: var(--space-loader-gap);
+  --spacing-loader-mark: var(--space-loader-mark);
+  --spacing-loader-progress-top: var(--space-loader-progress-top);
+  --spacing-loader-progress-width: var(--space-loader-progress-width);
+  --spacing-scrollbar-track: var(--space-scrollbar-track-height);
+  --spacing-scrollbar-track-min: var(--space-scrollbar-track-min-height);
+  --spacing-scrollbar-hit-area: var(--space-scrollbar-hit-area);
+
+  --text-hero-title: var(--type-hero-title);
+  --text-hero-subtitle: var(--type-hero-subtitle);
+  --text-section-title: var(--type-section-title);
+  --text-closing-title: var(--type-closing-title);
+  --text-body: var(--type-body);
+  --text-eyebrow: var(--type-eyebrow);
+  --text-navigation: var(--type-navigation);
+  --text-brand: var(--type-brand);
+
+  --shadow-menu: var(--shadow-menu);
+}
 
 /* Keep the browser scrollbar hidden; the app renders its own theme-aware control. */
 html,
@@ -30,4 +242,11 @@ body::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--canvas-bg);
 }
