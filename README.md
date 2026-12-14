@@ -1,9 +1,10 @@
 <!-- Project identity -->
 <p align="center">
   <img
-    src="public/logo/second-surface-logo-light-preview.png"
-    alt="Second Surface"
-    width="480"
+    src="public/logo/second-surface-mark.svg"
+    alt="Second Surface mark"
+    width="64"
+    height="64"
   />
 </p>
 
@@ -18,13 +19,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VishalChoudhary01/Second-Surface">Repository</a>
-  · React
-  · Three.js
-  · React Three Fiber
-  · Motion
-  · Lenis
-  · Tailwind CSS 4
+  <a href="https://second-surface.vercel.app/"><strong>Explore the live experience ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/VishalChoudhary01/Second-Surface">View source</a>
+</p>
+
+<p align="center">
+  React · Three.js · React Three Fiber · Motion · Lenis · Tailwind CSS 4
 </p>
 
 ---
