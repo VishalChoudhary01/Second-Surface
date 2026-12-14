@@ -1,12 +1,17 @@
 'use client';
+import { AnimatePresence } from 'motion/react';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import Hand from './Hand';
+import Preloader from '../layout/Preloader';
 
 export default function PalmGlass({ children }) {
   const reduce = useReducedMotion();
   const [ready, setReady] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [handReady, setHandReady] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(true);
   const canvas = useRef(null), inverted = useRef(null), marks = useRef([]), stage = useRef(null);
   const touch = useRef(false);
 
@@ -17,7 +22,10 @@ export default function PalmGlass({ children }) {
   const presence = useSpring(tseen, { stiffness: 7, damping: 5.5 });
 
   useEffect(() => {
-    if (!document.createElement('canvas').getContext('webgl2')) return;
+    if (!document.createElement('canvas').getContext('webgl2')) {
+      setShowPreloader(false);
+      return;
+    }
     setReady(true);
     x.jump(window.innerWidth * 0.68); tx.jump(window.innerWidth * 0.68);
     y.jump(window.innerHeight * 0.55); ty.jump(window.innerHeight * 0.55);
@@ -45,18 +53,38 @@ export default function PalmGlass({ children }) {
     };
   }, [x, y, tx, ty, tp, tseen]);
 
+  useEffect(() => {
+    if (canvasReady && handReady) setShowPreloader(false);
+  }, [canvasReady, handReady]);
+
+  // A failed or unusually slow WebGL/model load must never trap the visitor on the loader.
+  useEffect(() => {
+    if (!showPreloader) return;
+    const fallback = window.setTimeout(() => setShowPreloader(false), 15000);
+    return () => window.clearTimeout(fallback);
+  }, [showPreloader]);
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-canvas-bg text-canvas-text">
       {ready && (
         <div ref={stage} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
           <div ref={canvas} className="absolute inset-0 opacity-0">
-            <Canvas orthographic dpr={[1, 1.5]} camera={{ position: [0, 0, 3000], near: 1, far: 6000 }}
-              style={{ pointerEvents: 'none' }}>
+            <Canvas
+              orthographic
+              dpr={[1, 1.5]}
+              camera={{ position: [0, 0, 3000], near: 1, far: 6000 }}
+              style={{ pointerEvents: 'none' }}
+              onCreated={() => setCanvasReady(true)}
+            >
               <hemisphereLight args={['#ffffff', '#111111', 1.1]} />
               <directionalLight position={[-0.7, 0.8, 1]} intensity={1.1} />
               <Suspense fallback={null}>
-                <Hand reduce={reduce} layers={{ canvas, inverted, marks, stage }}
-                  motion={{ x, y, press, presence, touch }} />
+                <Hand
+                  reduce={reduce}
+                  onReady={() => setHandReady(true)}
+                  layers={{ canvas, inverted, marks, stage }}
+                  motion={{ x, y, press, presence, touch }}
+                />
               </Suspense>
             </Canvas>
           </div>
@@ -74,12 +102,14 @@ export default function PalmGlass({ children }) {
       `}</style>
       <div className="relative z-10">{children}</div>
       {ready && (
-        // Visual copy only. Keep children presentational: they render twice.
         <div ref={inverted} data-palm-inverted inert aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20 select-none text-white opacity-0 [clip-path:path('M0_0')]">
           {children}
         </div>
       )}
+      <AnimatePresence initial={false}>
+        {showPreloader && <Preloader key="second-surface-preloader" />}
+      </AnimatePresence>
     </div>
   );
 }
