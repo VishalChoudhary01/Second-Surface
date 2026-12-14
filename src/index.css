@@ -16,3 +16,18 @@ body,
   --color-canvas-bg: var(--canvas-bg);
   --color-canvas-text: var(--canvas-text);
 }
+
+
+/* Keep the browser scrollbar hidden; the app renders its own theme-aware control. */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

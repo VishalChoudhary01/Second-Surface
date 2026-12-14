@@ -25,12 +25,12 @@ function FooterLink({ href, children }) {
 export default function Footer() {
   return (
     <footer aria-label="Site footer" className="w-full text-current">
-      <div className="mx-auto max-w-7xl px-[5vw]">
-        <div className="border-t border-current/15 py-9 sm:py-11 lg:py-12">
-          <div className="flex flex-col justify-between gap-9 md:flex-row md:items-start md:gap-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
+        <div className="border-t border-current/15 py-7 sm:py-11 lg:py-12">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start md:gap-12">
             <div className="max-w-md">
               <BrandLockup />
-              <p className="mt-5 max-w-sm text-sm leading-7 text-current/60">
+              <p className="mt-3 max-w-sm text-sm leading-7 text-current/60 sm:mt-5">
                 An interactive encounter with presence, distance, and the space
                 just beyond the surface.
               </p>
@@ -38,7 +38,7 @@ export default function Footer() {
 
             <nav
               aria-label="Footer navigation"
-              className="flex flex-wrap items-center gap-x-7 gap-y-3 sm:gap-x-9"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-9 sm:gap-y-3"
             >
               {footerLinks.map((link) => (
                 <FooterLink key={link.href} href={link.href}>
@@ -48,7 +48,7 @@ export default function Footer() {
             </nav>
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 border-t border-current/10 pt-5 text-xs text-current/50 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-2 border-t border-current/10 pt-4 text-xs text-current/50 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
             <p>© {new Date().getFullYear()} Second Surface.</p>
             <a
               href="#top"

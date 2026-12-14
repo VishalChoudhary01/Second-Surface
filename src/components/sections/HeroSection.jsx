@@ -1,11 +1,7 @@
-
 "use client";
 
-import { motion } from "motion/react";
-import {
-  outlineButtonClass,
-  solidButtonClass,
-} from "../../data/landing";
+import { motion, useReducedMotion } from "motion/react";
+import { solidButtonClass } from "../../data/landing";
 
 const somethingContainer = {
   hidden: { y: 0 },
@@ -50,6 +46,20 @@ const somethingCharacter = {
   },
 };
 
+const headlineCopy = {
+  hidden: { opacity: 0, y: 14, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      delay: 0.3,
+      duration: 0.68,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 const closerInitial = {
   opacity: 0,
   z: -1800,
@@ -69,18 +79,47 @@ const closerAnimate = {
 };
 
 const closerTransition = {
+  delay: 0.28,
   duration: 3.6,
   times: [0, 0.94, 1],
   ease: ["linear", [0.22, 1, 0.36, 1]],
 };
 
-export default function HeroSection() {
-  return (
-    <section className="mx-auto flex min-h-[72svh] w-full max-w-7xl flex-col justify-center px-5 py-20 sm:px-8 sm:py-24 md:min-h-[76svh] md:py-28">
+const supportingCopy = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 0.65,
+    y: 0,
+    transition: {
+      delay: 1.12,
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
+const actionReveal = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: 1.3,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+export default function HeroSection({ introComplete }) {
+  const shouldReduceMotion = useReducedMotion();
+  const heroState = introComplete ? "visible" : "hidden";
+
+  return (
+    <section className="mx-auto flex min-h-[58svh] w-full flex-col justify-center py-12 sm:min-h-[68svh] sm:py-20 md:min-h-[76svh] md:py-28">
       {/* Primary headline */}
       <h1
-        className="max-w-[13ch] text-[clamp(3.5rem,8vw,7.5rem)] font-light leading-[0.96] tracking-[-0.065em]"
+        className="max-w-[13ch] text-[clamp(2.8rem,9.3vw,7.5rem)] font-light leading-[0.98] tracking-[-0.065em] sm:text-[clamp(3.5rem,8vw,7.5rem)]"
         style={{
           perspective: "900px",
           transformStyle: "preserve-3d",
@@ -89,14 +128,14 @@ export default function HeroSection() {
         <motion.span
           variants={somethingContainer}
           initial="hidden"
-          animate="visible"
+          animate={heroState}
           className="inline-block"
           style={{ transformStyle: "preserve-3d" }}
           aria-label="Something"
         >
           {"Something".split("").map((character, index) => (
             <motion.span
-              key={`${character}-${index}`}
+              key={character + index}
               custom={index}
               variants={somethingCharacter}
               aria-hidden="true"
@@ -110,12 +149,33 @@ export default function HeroSection() {
             </motion.span>
           ))}
         </motion.span>
-        {" "}behind the canvas.
+        {" "}
+        <motion.span
+          variants={headlineCopy}
+          initial="hidden"
+          animate={heroState}
+          className="inline-block"
+        >
+          behind the canvas.
+        </motion.span>
       </h1>
 
-      {/* Secondary animated headline */}
-      <h2
-        className="mt-7 max-w-[24ch] text-[clamp(1.8rem,4vw,3.25rem)] font-light leading-[1.12] tracking-[-0.045em] sm:mt-9"
+      {/* Secondary headline follows the first line */}
+      <motion.h2
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 14, filter: "blur(7px)" }}
+        animate={
+          introComplete
+            ? { opacity: 1, y: 0, filter: "blur(0px)" }
+            : shouldReduceMotion
+              ? { opacity: 0, y: 0, filter: "blur(0px)" }
+              : { opacity: 0, y: 14, filter: "blur(7px)" }
+        }
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.7,
+          delay: shouldReduceMotion ? 0 : 0.18,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="mt-5 max-w-[24ch] text-[clamp(1.65rem,6.3vw,3.25rem)] font-light leading-[1.12] tracking-[-0.045em] sm:mt-9 sm:text-[clamp(1.8rem,4vw,3.25rem)]"
         style={{
           perspective: "900px",
           transformStyle: "preserve-3d",
@@ -123,9 +183,19 @@ export default function HeroSection() {
       >
         Come{" "}
         <motion.span
-          initial={closerInitial}
-          animate={closerAnimate}
-          transition={closerTransition}
+          initial={shouldReduceMotion ? false : closerInitial}
+          animate={
+            introComplete
+              ? shouldReduceMotion
+                ? { opacity: 1, z: 0, rotateX: 0, rotateY: 0, filter: "blur(0px)" }
+                : closerAnimate
+              : closerInitial
+          }
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : closerTransition
+          }
           className="inline-block font-medium"
           style={{
             transformStyle: "preserve-3d",
@@ -136,16 +206,26 @@ export default function HeroSection() {
           closer
         </motion.span>{" "}
         to the canvas.
-      </h2>
+      </motion.h2>
 
       {/* Supporting copy */}
-      <p className="mt-5 max-w-md text-[14px] leading-[1.85] opacity-65 sm:mt-6 sm:text-[15px]">
+      <motion.p
+        variants={supportingCopy}
+        initial="hidden"
+        animate={heroState}
+        className="mt-4 max-w-md text-[14px] leading-7 sm:mt-6 sm:text-[15px] sm:leading-[1.85]"
+      >
         A surface that responds to your movement. Discover what
         happens when you press back.
-      </p>
+      </motion.p>
 
       {/* Actions */}
-      <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
+      <motion.div
+        variants={actionReveal}
+        initial="hidden"
+        animate={heroState}
+        className="mt-6 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4"
+      >
         <a
           href="#visit"
           data-palm="solid"
@@ -153,8 +233,7 @@ export default function HeroSection() {
         >
           Plan a visit
         </a>
-
-      </div>
+      </motion.div>
     </section>
   );
 }
