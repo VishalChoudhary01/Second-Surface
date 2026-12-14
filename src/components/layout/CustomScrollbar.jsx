@@ -194,8 +194,20 @@ export default function CustomScrollbar() {
         ref={thumbRef}
         aria-hidden="true"
         style={{ y: thumbY }}
-        whileHover={shouldReduceMotion ? undefined : { scaleX: 1.45 }}
-        className="absolute left-1/2 top-0 h-9 w-[3px] -translate-x-1/2 rounded-full bg-scroll-thumb transition-colors duration-200 hover:bg-scroll-thumb-hover"
+        whileHover={shouldReduceMotion ? undefined : {
+          scaleX: 1.8,
+          scaleY: 1.12,
+          backgroundColor: "#ffffff",
+        }}
+        whileFocus={shouldReduceMotion ? undefined : {
+          scaleX: 1.8,
+          scaleY: 1.12,
+          backgroundColor: "#ffffff",
+        }}
+        transition={shouldReduceMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 520, damping: 27, mass: 0.35 }}
+        className="absolute left-1/2 top-0 h-9 w-[3px] -translate-x-1/2 rounded-full bg-scroll-thumb"
       />
     </motion.div>
   );
