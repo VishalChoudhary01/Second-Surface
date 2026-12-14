@@ -11,15 +11,13 @@ import ClosingSection from "./ClosingSection";
 
 export default function LandingSections({ introComplete }) {
   return (
-    <main id="top" className="mx-auto w-full max-w-7xl px-page-x text-current">
+    <main className="mx-auto w-full max-w-7xl px-page-x text-current">
       <MotionConfig reducedMotion="user">
         {/* 01 — Hero */}
         <HeroSection introComplete={introComplete} />
 
         {/* Method cards */}
         <MethodSection />
-
-        
       </MotionConfig>
 
       {/* 02–05 — Story */}
