@@ -138,6 +138,17 @@
   }
 }
 
+@media (min-width: 48rem) {
+  :root {
+    --space-hero-y: 7rem;
+    --space-hero-min-height: 76svh;
+    --space-section-y: 6rem;
+    --space-section-large: 8rem;
+    --space-method-bottom: 7rem;
+    --space-card: 2rem;
+  }
+}
+
 @media (min-width: 64rem) {
   :root {
     --space-page-x: 2.5rem;
