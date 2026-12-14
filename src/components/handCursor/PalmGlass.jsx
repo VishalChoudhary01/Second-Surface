@@ -82,7 +82,7 @@ export default function PalmGlass({ children, onIntroComplete }) {
               style={{ pointerEvents: 'none' }}
               onCreated={() => setCanvasReady(true)}
             >
-              <hemisphereLight args={['#ffffff', '#111111', 1.1]} />
+              <hemisphereLight args={['var(--hand-light-source)', 'var(--hand-light-fill)', 1.1]} />
               <directionalLight position={[-0.7, 0.8, 1]} intensity={1.1} />
               <Suspense fallback={null}>
                 <Hand
@@ -96,15 +96,15 @@ export default function PalmGlass({ children, onIntroComplete }) {
           </div>
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} ref={(el) => { marks.current[i] = el; }} className="absolute left-0 top-0 rounded-full opacity-0"
-              style={{ background: 'radial-gradient(closest-side,#000c,#0005 45%,#0000)' }} />
+              style={{ background: 'radial-gradient(closest-side,var(--palm-mask-strong),var(--palm-mask-mid) 45%,transparent)' }} />
           ))}
         </div>
       )}
       <style>{`
-        [data-palm-inverted] * { color: #fff !important; border-color: currentColor !important; background-color: transparent !important; box-shadow: none !important; }
-        [data-palm-inverted] [data-palm="solid"] { background-color: #fff !important; border-color: #fff !important; }
-        [data-palm-inverted] [data-palm="solid"], [data-palm-inverted] [data-palm="solid"] * { color: #0b0b0c !important; }
-        [data-palm-inverted] [data-palm="card"] { background-color: #050506 !important; border-color: #050506 !important; }
+        [data-palm-inverted] * { color: var(--content-inverted) !important; border-color: currentColor !important; background-color: transparent !important; box-shadow: none !important; }
+        [data-palm-inverted] [data-palm="solid"] { background-color: var(--content-inverted) !important; border-color: var(--content-inverted) !important; }
+        [data-palm-inverted] [data-palm="solid"], [data-palm-inverted] [data-palm="solid"] * { color: var(--surface-inverted) !important; }
+        [data-palm-inverted] [data-palm="card"] { background-color: var(--surface-inverted-card) !important; border-color: var(--surface-inverted-card) !important; }
       `}</style>
       <div className="relative z-10">{children}</div>
       {ready && (
