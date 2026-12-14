@@ -5,6 +5,8 @@ import { Canvas } from '@react-three/fiber';
 import Hand from './Hand';
 import Preloader from '../layout/Preloader';
 
+const readColorToken = (name, fallback) => typeof window === 'undefined' ? fallback : getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
 export default function PalmGlass({ children, onIntroComplete }) {
   const reduce = useReducedMotion();
   const [ready, setReady] = useState(false);
@@ -82,7 +84,7 @@ export default function PalmGlass({ children, onIntroComplete }) {
               style={{ pointerEvents: 'none' }}
               onCreated={() => setCanvasReady(true)}
             >
-              <hemisphereLight args={['var(--hand-light-source)', 'var(--hand-light-fill)', 1.1]} />
+              <hemisphereLight args={[readColorToken('--hand-light-source', '#ffffff'), readColorToken('--hand-light-fill', '#111111'), 1.1]} />
               <directionalLight position={[-0.7, 0.8, 1]} intensity={1.1} />
               <Suspense fallback={null}>
                 <Hand
