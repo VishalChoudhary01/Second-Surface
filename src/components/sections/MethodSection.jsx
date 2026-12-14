@@ -25,7 +25,7 @@ export default function MethodSection() {
               {title}
             </h2>
 
-            <p className="mt-2 flex-1 text-sm leading-7 opacity-70 sm:mt-3 sm:text-[15px]">
+            <p className="mt-2 flex-1 text-body leading-7 opacity-70 sm:mt-3 sm:text-body">
               {text}
             </p>
 
