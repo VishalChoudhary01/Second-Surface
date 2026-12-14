@@ -9,12 +9,12 @@ import InteractionSection from "./InteractionSection";
 import DetailSection from "./DetailSection";
 import ClosingSection from "./ClosingSection";
 
-export default function LandingSections() {
+export default function LandingSections({ introComplete }) {
   return (
     <main id="top" className="px-[5vw] text-current">
       <MotionConfig reducedMotion="user">
         {/* 01 — Hero */}
-        <HeroSection />
+        <HeroSection introComplete={introComplete} />
 
         {/* Method cards */}
         <MethodSection />
