@@ -1,8 +1,8 @@
 export const solidButtonClass =
-  "inline-block rounded-full bg-neutral-900 px-7 py-3.5 text-sm font-medium text-white";
+  "inline-block rounded-pill bg-action-primary px-button-x py-button-y text-sm font-medium text-content-on-card";
 
 export const outlineButtonClass =
-  "inline-block rounded-full border border-neutral-900 px-7 py-3.5 text-sm font-medium";
+  "inline-block rounded-pill border border-action-primary px-button-x py-button-y text-sm font-medium";
 
 export const methodCards = [
   ["Pour", "Low-iron glass is cast flat and cooled slowly over several days."],

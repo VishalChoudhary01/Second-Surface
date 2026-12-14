@@ -27,7 +27,7 @@ function NavigationLink({ item, onClick, shouldReduceMotion }) {
         rest: { y: 0, transition },
         hover: { y: shouldReduceMotion ? 0 : -1, transition },
       }}
-      className="relative inline-flex w-fit items-center py-2 text-[13px] font-medium tracking-[0.01em] text-current/65 transition-colors duration-200 hover:text-current focus-visible:text-current focus-visible:outline-none motion-reduce:transition-none"
+      className="relative inline-flex w-fit items-center py-navigation-link-y text-navigation font-medium tracking-[0.01em] text-current/65 transition-colors duration-200 hover:text-current focus-visible:text-current focus-visible:outline-none motion-reduce:transition-none"
     >
       <span>{item.label}</span>
       <motion.span
@@ -54,12 +54,12 @@ export default function Header() {
 
   return (
     <header className="relative z-50 w-full text-current">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8 lg:h-[80px]">
+      <div className="mx-auto flex h-header max-w-7xl items-center justify-between px-page-x">
         <BrandLockup />
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex lg:gap-9"
+          className="hidden items-center gap-navigation lg:flex lg:gap-navigation-wide"
         >
           {navigationItems.map((item) => (
             <NavigationLink
@@ -103,7 +103,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.985 }}
             transition={menuTransition}
-            className="absolute right-5 top-full z-[60] w-60 max-w-[calc(100vw-2.5rem)] origin-top-right rounded-sm border border-current/10 bg-canvas-bg px-4 py-3 text-canvas-text shadow-[0_12px_36px_rgba(0,0,0,0.08)] sm:right-8 lg:hidden"
+            className="absolute right-5 top-full z-[60] w-60 max-w-[calc(100vw-2.5rem)] origin-top-right rounded-overlay border border-border-subtle bg-canvas-bg px-menu-x py-menu-y text-canvas-text shadow-menu sm:right-8 lg:hidden"
           >
             <nav
               aria-label="Mobile primary navigation"

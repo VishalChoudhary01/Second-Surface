@@ -12,6 +12,7 @@ const about = (axis, a, p) =>
 const clamp = THREE.MathUtils.clamp;
 const ROWS = 18; // segments along the forearm
 const CUT = 0.044; // wrist height in model units
+const readToken = (name, fallback) => typeof window === 'undefined' ? fallback : getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 export default function Hand({ motion, layers, reduce, onReady }) {
   const { scene } = useGLTF(URL);
@@ -20,7 +21,7 @@ export default function Hand({ motion, layers, reduce, onReady }) {
 
   const rig = useMemo(() => {
     const model = clone(scene);
-    const material = new THREE.MeshLambertMaterial({ color: '#2e2e32', side: THREE.DoubleSide });
+    const material = new THREE.MeshLambertMaterial({ color: readToken('--hand-ink', '#2e2e32'), side: THREE.DoubleSide });
     let mesh;
     model.traverse((o) => {
       if (o.isSkinnedMesh) { mesh = o; o.material = material; o.frustumCulled = false; }
@@ -43,10 +44,10 @@ export default function Hand({ motion, layers, reduce, onReady }) {
     const fadeMap = document.createElement('canvas');
     fadeMap.width = 4; fadeMap.height = 256;
     const g = fadeMap.getContext('2d'), ramp = g.createLinearGradient(0, 256, 0, 0);
-    [[0, '#fff'], [0.12, '#eee'], [0.4, '#888'], [0.72, '#222'], [1, '#000']].forEach(([at, c]) => ramp.addColorStop(at, c));
+    [[0, readToken('--hand-fade-start', '#fff')], [0.12, readToken('--hand-fade-soft', '#eee')], [0.4, readToken('--hand-fade-mid', '#888')], [0.72, readToken('--hand-fade-dark', '#222')], [1, readToken('--hand-fade-end', '#000')]].forEach(([at, c]) => ramp.addColorStop(at, c));
     g.fillStyle = ramp; g.fillRect(0, 0, 4, 256);
     const alphaMap = new THREE.CanvasTexture(fadeMap);
-    const skin = new THREE.MeshBasicMaterial({ color: '#000000', alphaMap, transparent: true, depthWrite: false });
+    const skin = new THREE.MeshBasicMaterial({ color: readToken('--hand-arm', '#000000'), alphaMap, transparent: true, depthWrite: false });
     // Slice the hand at the wrist joint: the forearm grows from exactly this outline
     const source = scene.getObjectByProperty('isSkinnedMesh', true).geometry;
     const at = source.attributes.position, idx = source.index, rim = [];
@@ -232,7 +233,7 @@ export default function Hand({ motion, layers, reduce, onReady }) {
     inverted.current.style.clipPath = `path("${path || 'M0 0'}")`;
 
     // Inversion is strongest on the palm and dissolves toward the wrist and forearm
-    const soften = `radial-gradient(ellipse ${S * 2.1 * grow}px ${S * 1.55 * grow}px at ${x}px ${y + window.scrollY - S * 0.4 * grow}px,#000 56%,#000c 66%,#0006 78%,#0001 90%,transparent 96%)`;
+    const soften = `radial-gradient(ellipse ${S * 2.1 * grow}px ${S * 1.55 * grow}px at ${x}px ${y + window.scrollY - S * 0.4 * grow}px,var(--palm-mask-core) 56%,var(--palm-mask-strong) 66%,var(--palm-mask-mid) 78%,var(--palm-mask-soft) 90%,transparent 96%)`;
     inverted.current.style.maskImage = inverted.current.style.webkitMaskImage = soften;
     // The wave starts only when the palm itself reaches the glass, from the middle of the palm
     if (!touching.current && near > 0.6 && seen > 0.85) {
@@ -245,7 +246,7 @@ export default function Hand({ motion, layers, reduce, onReady }) {
         const size0 = S * 1.3;
         const wave = document.createElement('div');
         wave.style.cssText = `position:absolute;left:${palm.x + W / 2 - size0 / 2}px;top:${H / 2 - palm.y - size0 / 2}px;width:${size0}px;height:${size0}px;opacity:0;` +
-          'background:radial-gradient(closest-side,transparent 52%,rgba(120,122,130,.16) 70%,rgba(255,255,255,.5) 82%,transparent 100%)';
+          'background:radial-gradient(closest-side,transparent 52%,var(--ripple-edge) 70%,var(--ripple-highlight) 82%,transparent 100%)';
         stage.current.append(wave);
         wave.animate([{ transform: 'scale(.5)', opacity: 0 }, { opacity: 0.85, offset: 0.2 }, { transform: 'scale(2.8)', opacity: 0 }],
           { duration: 1000, easing: 'ease-out' }).onfinish = () => wave.remove();
@@ -253,7 +254,7 @@ export default function Hand({ motion, layers, reduce, onReady }) {
     } else if (near < 0.2) touching.current = false;
 
     const blur = Math.max(0.3, 2.1 - near * 1.8) + (reduce ? 0 : (1 - seen) * 17);
-    canvas.current.style.filter = `blur(${blur}px) drop-shadow(0 ${S * 0.08}px ${S * (0.2 - near * 0.14)}px #0004)`;
+    canvas.current.style.filter = `blur(${blur}px) drop-shadow(0 ${S * 0.08}px ${S * (0.2 - near * 0.14)}px var(--shadow-canvas))`;
 
     rig.tips.forEach((bone, i) => {
       bone.getWorldPosition(point);

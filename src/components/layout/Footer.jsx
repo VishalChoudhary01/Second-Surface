@@ -25,9 +25,9 @@ function FooterLink({ href, children }) {
 export default function Footer() {
   return (
     <footer aria-label="Site footer" className="w-full text-current">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 xl:px-12">
-        <div className="border-t border-current/15 py-7 sm:py-11 lg:py-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start md:gap-12">
+      <div className="mx-auto max-w-7xl px-page-x">
+        <div className="border-t border-border-subtle py-footer-y">
+          <div className="flex flex-col justify-between gap-footer-stack md:flex-row md:items-start md:gap-12">
             <div className="max-w-md">
               <BrandLockup />
               <p className="mt-3 max-w-sm text-sm leading-7 text-current/60 sm:mt-5">
@@ -48,7 +48,7 @@ export default function Footer() {
             </nav>
           </div>
 
-          <div className="mt-8 flex flex-col gap-2 border-t border-current/10 pt-4 text-xs text-current/50 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
+          <div className="mt-footer-meta-top flex flex-col gap-2 border-t border-border-subtle pt-footer-meta-y text-xs text-current/50 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
             <p>© {new Date().getFullYear()} Second Surface.</p>
             <a
               href="#top"

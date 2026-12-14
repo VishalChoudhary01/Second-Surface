@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 
-const THUMB_HEIGHT = 36;
+const THUMB_HEIGHT = 36; // Mirrors --scrollbar-thumb-height for drag calculations.
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -182,20 +182,32 @@ export default function CustomScrollbar() {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="fixed right-0 top-1/2 z-[80] flex h-[min(36vh,240px)] min-h-[120px] w-7 -translate-y-1/2 touch-none select-none items-start justify-center text-canvas-text outline-none focus-visible:opacity-100 sm:right-1 sm:w-8"
+      className="fixed right-0 top-1/2 z-[80] flex h-scrollbar-track min-h-scrollbar-track w-scrollbar-hit-area -translate-y-1/2 touch-none select-none items-start justify-center text-canvas-text outline-none focus-visible:opacity-100 sm:right-1 sm:w-8"
       style={{ pointerEvents: hasScroll ? "auto" : "none" }}
     >
       <span
         aria-hidden="true"
-        className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 rounded-full bg-canvas-text/15"
+        className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 rounded-full bg-scroll-track"
       />
 
       <motion.span
         ref={thumbRef}
         aria-hidden="true"
         style={{ y: thumbY }}
-        whileHover={shouldReduceMotion ? undefined : { scaleX: 1.45 }}
-        className="absolute left-1/2 top-0 h-9 w-[3px] -translate-x-1/2 rounded-full bg-canvas-text/55 transition-colors duration-200 hover:bg-canvas-text/85"
+        whileHover={shouldReduceMotion ? undefined : {
+          scaleX: 1.8,
+          scaleY: 1.12,
+          backgroundColor: "#ffffff",
+        }}
+        whileFocus={shouldReduceMotion ? undefined : {
+          scaleX: 1.8,
+          scaleY: 1.12,
+          backgroundColor: "#ffffff",
+        }}
+        transition={shouldReduceMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 520, damping: 27, mass: 0.35 }}
+        className="absolute left-1/2 top-0 h-9 w-[3px] -translate-x-1/2 rounded-full bg-scroll-thumb"
       />
     </motion.div>
   );
