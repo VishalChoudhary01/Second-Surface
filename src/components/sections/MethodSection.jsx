@@ -4,21 +4,21 @@ export default function MethodSection() {
   return (
     <section
       id="method"
-      className="mx-auto w-full pb-14 sm:pb-20 md:pb-28"
+      className="mx-auto w-full pb-method-bottom"
     >
-      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      <div className="grid gap-card-grid sm:grid-cols-2 md:grid-cols-3">
         {methodCards.map(([title, text]) => (
           <article
             key={title}
             data-palm="solid"
             className="
               group flex h-full flex-col
-              rounded-xl border border-neutral-900/15
-              bg-neutral-800 p-6
-              text-white
+              rounded-card border border-border-card
+              bg-surface-card p-card
+              text-content-on-card
               transition-colors duration-300 ease-out
 
-              p-5 sm:p-7 md:p-8
+              
             "
           >
             <h2 className="text-xl font-light leading-tight sm:text-3xl">
