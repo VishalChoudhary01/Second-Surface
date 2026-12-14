@@ -105,7 +105,7 @@ export default function Hand({ motion, layers, reduce, onReady }) {
     return { root, turn, arm, skin, alphaMap, mesh, material, fingers, thumb, tips, verts, armVerts, rim };
   }, [scene]);
 
-  useEffect(() => () => {
+  useEffect(() => {\n    onReady?.();\n  }, [onReady]);\n\n  useEffect(() => () => {
     [rig.material, rig.skin, rig.alphaMap, rig.arm.geometry, rig.mesh.geometry].forEach((r) => r.dispose());
   }, [rig]);
 
