@@ -22,7 +22,7 @@
   /* Borders and depth */
   --border-subtle: color-mix(in srgb, var(--canvas-text) 15%, transparent);
   --border-card: rgb(23 23 23 / 0.15);
-  --shadow-menu: 0 12px 36px rgb(0 0 0 / 0.08);
+  --effect-menu-shadow: 0 12px 36px rgb(0 0 0 / 0.08);
   --shadow-canvas: rgb(0 0 0 / 0.27);
 
   /* Hand renderer and lighting */
@@ -53,9 +53,9 @@
   --scrollbar-thumb-height: 36px;
 
   /* Shape */
-  --radius-card: 0.75rem;
-  --radius-overlay: 0.125rem;
-  --radius-pill: 9999px;
+  --shape-radius-card: 0.75rem;
+  --shape-radius-overlay: 0.125rem;
+  --shape-radius-pill: 9999px;
 
   /* Responsive layout spacing */
   --space-page-x: 1.25rem;
@@ -177,9 +177,9 @@
   --color-scroll-thumb: var(--scroll-thumb);
   --color-scroll-thumb-hover: var(--scroll-thumb-hover);
 
-  --radius-card: var(--radius-card);
-  --radius-overlay: var(--radius-overlay);
-  --radius-pill: var(--radius-pill);
+  --radius-card: var(--shape-radius-card);
+  --radius-overlay: var(--shape-radius-overlay);
+  --radius-pill: var(--shape-radius-pill);
 
   --spacing-page-x: var(--space-page-x);
   --spacing-header: var(--space-header-height);
@@ -227,7 +227,7 @@
   --text-navigation: var(--type-navigation);
   --text-brand: var(--type-brand);
 
-  --shadow-menu: var(--shadow-menu);
+  --shadow-menu: var(--effect-menu-shadow);
 }
 
 /* Keep the browser scrollbar hidden; the app renders its own theme-aware control. */
