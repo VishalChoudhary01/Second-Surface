@@ -1,12 +1,11 @@
 'use client';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import Hand from './Hand';
 import Preloader from '../layout/Preloader';
 
-export default function PalmGlass({ children }) {
+export default function PalmGlass({ children, onIntroComplete }) {
   const reduce = useReducedMotion();
   const [ready, setReady] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -14,6 +13,7 @@ export default function PalmGlass({ children }) {
   const [showPreloader, setShowPreloader] = useState(true);
   const canvas = useRef(null), inverted = useRef(null), marks = useRef([]), stage = useRef(null);
   const touch = useRef(false);
+  const hasCompletedIntro = useRef(false);
 
   const tx = useMotionValue(0), ty = useMotionValue(0), tp = useMotionValue(0), tseen = useMotionValue(0);
   const spring = reduce ? { stiffness: 220, damping: 30 } : { stiffness: 75, damping: 14 };
@@ -64,6 +64,12 @@ export default function PalmGlass({ children }) {
     return () => window.clearTimeout(fallback);
   }, [showPreloader]);
 
+  const handlePreloaderExit = () => {
+    if (hasCompletedIntro.current) return;
+    hasCompletedIntro.current = true;
+    onIntroComplete?.();
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-canvas-bg text-canvas-text">
       {ready && (
@@ -107,7 +113,7 @@ export default function PalmGlass({ children }) {
           {children}
         </div>
       )}
-      <AnimatePresence initial={false}>
+      <AnimatePresence onExitComplete={handlePreloaderExit}>
         {showPreloader && <Preloader key="second-surface-preloader" />}
       </AnimatePresence>
     </div>
