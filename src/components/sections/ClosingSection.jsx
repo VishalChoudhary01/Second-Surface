@@ -2,7 +2,9 @@ import { solidButtonClass } from "../../data/landing";
 
 export default function ClosingSection() {
   return (
-    <section id="closing" className="py-section-large">
+    <section id="closing" className="relative py-section-large">
+      <span id="visit" aria-hidden="true" className="absolute left-0 top-0" />
+
       <div className="w-full">
         <h2 className="max-w-[19ch] text-closing-title font-light leading-[1.02] tracking-tight ">
           Come closer.
