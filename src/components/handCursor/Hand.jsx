@@ -13,7 +13,7 @@ const clamp = THREE.MathUtils.clamp;
 const ROWS = 18; // segments along the forearm
 const CUT = 0.044; // wrist height in model units
 
-export default function Hand({ motion, layers, reduce }) {
+export default function Hand({ motion, layers, reduce, onReady }) {
   const { scene } = useGLTF(URL);
   const size = useThree((s) => s.size);
   const touching = useRef(false);
