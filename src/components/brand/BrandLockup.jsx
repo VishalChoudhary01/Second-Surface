@@ -5,10 +5,10 @@ export default function BrandLockup({ className = "" }) {
     <a
       href="#top"
       aria-label="Second Surface — back to top"
-      className={`group inline-flex shrink-0 items-center gap-2.5 text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/50 focus-visible:ring-offset-4 ${className}`}
+      className={`group inline-flex shrink-0 items-center gap-brand-gap text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current/50 focus-visible:ring-offset-4 ${className}`}
     >
-      <BrandMark className="size-[30px] shrink-0 sm:size-[36px]" />
-      <span className="whitespace-nowrap text-[15px] font-medium tracking-[-0.045em] sm:text-[17px]">
+      <BrandMark className="size-brand-mark shrink-0 sm:size-9" />
+      <span className="whitespace-nowrap text-brand font-medium tracking-[-0.045em] ">
         Second Surface
       </span>
     </a>
