@@ -1,7 +1,7 @@
 <!-- Project identity -->
 <p align="center">
   <img
-    src="public/logo/second-surface-mark.svg"
+    src="/public/logo/second-surface-mark.svg"
     alt="Second Surface mark"
     width="64"
     height="64"
