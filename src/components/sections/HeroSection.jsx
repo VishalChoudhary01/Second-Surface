@@ -116,10 +116,10 @@ export default function HeroSection({ introComplete }) {
   const heroState = introComplete ? "visible" : "hidden";
 
   return (
-    <section className="mx-auto flex min-h-[58svh] w-full flex-col justify-center py-12 sm:min-h-[68svh] sm:py-20 md:min-h-[76svh] md:py-28">
+    <section className="mx-auto flex min-h-[58svh] w-full flex-col justify-center py-hero-y sm:min-h-[68svh] md:min-h-[76svh]">
       {/* Primary headline */}
       <h1
-        className="max-w-[13ch] text-[clamp(2.8rem,9.3vw,7.5rem)] font-light leading-[0.98] tracking-[-0.065em] sm:text-[clamp(3.5rem,8vw,7.5rem)]"
+        className="max-w-[13ch] text-hero-title font-light leading-[0.98] tracking-[-0.065em] "
         style={{
           perspective: "900px",
           transformStyle: "preserve-3d",
@@ -175,7 +175,7 @@ export default function HeroSection({ introComplete }) {
           delay: shouldReduceMotion ? 0 : 0.18,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="mt-5 max-w-[24ch] text-[clamp(1.65rem,6.3vw,3.25rem)] font-light leading-[1.12] tracking-[-0.045em] sm:mt-9 sm:text-[clamp(1.8rem,4vw,3.25rem)]"
+        className="mt-5 max-w-[24ch] text-hero-subtitle font-light leading-[1.12] tracking-[-0.045em] sm:mt-9 "
         style={{
           perspective: "900px",
           transformStyle: "preserve-3d",
@@ -213,7 +213,7 @@ export default function HeroSection({ introComplete }) {
         variants={supportingCopy}
         initial="hidden"
         animate={heroState}
-        className="mt-4 max-w-md text-[14px] leading-7 sm:mt-6 sm:text-[15px] sm:leading-[1.85]"
+        className="mt-4 max-w-md text-body leading-7 sm:mt-6 sm:text-body sm:leading-[1.85]"
       >
         A surface that responds to your movement. Discover what
         happens when you press back.
