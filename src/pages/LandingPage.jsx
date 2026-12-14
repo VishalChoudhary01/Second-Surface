@@ -11,13 +11,15 @@ export default function LandingPage() {
 
   return (
     <SmoothScrollLayout onIntroComplete={() => setIntroComplete(true)}>
-      <Header />
+      <div id="top">
+        <Header />
 
-      <div className="select-none">
-        <LandingSections introComplete={introComplete} />
+        <div className="select-none">
+          <LandingSections introComplete={introComplete} />
+        </div>
+
+        <Footer />
       </div>
-
-      <Footer />
     </SmoothScrollLayout>
   );
 }
