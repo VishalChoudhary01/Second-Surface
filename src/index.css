@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--canvas-bg);
+}
+
 :root {
   --canvas-bg: #efeff0;
   --canvas-text: #1b1818e6;
