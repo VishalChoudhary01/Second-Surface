@@ -116,7 +116,7 @@ export default function HeroSection({ introComplete }) {
   const heroState = introComplete ? "visible" : "hidden";
 
   return (
-    <section className="mx-auto flex min-h-[58svh] w-full flex-col justify-center py-hero-y sm:min-h-[68svh] md:min-h-[76svh]">
+    <section className="mx-auto flex min-h-[var(--space-hero-min-height)] w-full flex-col justify-center py-hero-y ">
       {/* Primary headline */}
       <h1
         className="max-w-[13ch] text-hero-title font-light leading-[0.98] tracking-[-0.065em] "
