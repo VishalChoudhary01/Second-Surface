@@ -13,7 +13,7 @@ export default function LandingPage() {
     <SmoothScrollLayout onIntroComplete={() => setIntroComplete(true)}>
       <Header />
 
-      <div className="px-[5vw] select-none">
+      <div className="select-none">
         <LandingSections introComplete={introComplete} />
       </div>
 
