@@ -11,7 +11,7 @@ export default function DetailSection() {
             A little movement can change everything.
           </h2>
 
-          <p className="mt-6 max-w-2xl text-body leading-7 opacity-65 sm:mt-9 sm:text-body sm:leading-8">
+          <p className="mt-content-intro max-w-2xl text-body leading-7 opacity-65 sm:mt-9 sm:text-body sm:leading-8">
             The illusion is built through the relationship between
             position, distance, and time. The hand does not need to
             move dramatically to feel alive. Its gradual approach,
