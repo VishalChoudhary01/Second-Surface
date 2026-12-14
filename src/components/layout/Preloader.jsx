@@ -23,7 +23,7 @@ export default function Preloader() {
       }}
       className="fixed inset-0 z-[100] grid place-items-center bg-canvas-bg text-canvas-text"
     >
-      <div className="flex flex-col items-center gap-3.5">
+      <div className="flex flex-col items-center gap-loader-gap">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 7, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -55,7 +55,7 @@ export default function Preloader() {
                 ease: "easeInOut",
               }}
             >
-              <BrandMark className="size-11 sm:size-12" />
+              <BrandMark className="size-loader-mark" />
             </motion.div>
           </motion.div>
         </motion.div>
@@ -75,7 +75,7 @@ export default function Preloader() {
 
         <div
           aria-hidden="true"
-          className="mt-1 h-px w-10 overflow-hidden bg-current/10"
+          className="mt-loader-progress-top h-px w-loader-progress-width overflow-hidden bg-current/10"
         >
           <motion.span
             initial={shouldReduceMotion ? false : { x: "-120%" }}
